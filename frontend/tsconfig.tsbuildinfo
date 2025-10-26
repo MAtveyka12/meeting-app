@@ -1,0 +1,1 @@
+{"root":["./src/api.ts","./src/main.tsx","./src/routes.tsx","./src/lib/auth.ts","./src/views/chat.tsx","./src/views/dashboard.tsx","./src/views/login.tsx","./src/views/matches.tsx","./src/views/notifications.tsx","./src/views/preferences.tsx","./src/views/profile.tsx","./src/views/recommendations.tsx","./src/views/register.tsx"],"version":"5.9.3"}

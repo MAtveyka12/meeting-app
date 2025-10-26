@@ -1,0 +1,44 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${NOTIF_DB_NAME}
+      POSTGRES_USER: ${NOTIF_DB_USER}
+      POSTGRES_PASSWORD: ${NOTIF_DB_PASSWORD}
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata_notif:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+  notification:
+    build: .
+    environment:
+      NOTIF_SERVER_HOST: 0.0.0.0
+      NOTIF_SERVER_PORT: 8084
+      NOTIF_SERVER_ENV: ${NOTIF_SERVER_ENV}
+      NOTIF_DB_URL: ${NOTIF_DB_URL}
+      NOTIF_DB_HOST: ${NOTIF_DB_HOST}
+      NOTIF_DB_PORT: ${NOTIF_DB_PORT}
+      NOTIF_DB_USER: ${NOTIF_DB_USER}
+      NOTIF_DB_PASSWORD: ${NOTIF_DB_PASSWORD}
+      NOTIF_DB_NAME: ${NOTIF_DB_NAME}
+      NOTIF_REDIS_ADDR: ${NOTIF_REDIS_ADDR}
+      NOTIF_REDIS_DB: ${NOTIF_REDIS_DB}
+      NOTIF_REDIS_PASSWORD: ${NOTIF_REDIS_PASSWORD}
+      NOTIF_REDIS_CHANNEL_PREFIX: ${NOTIF_REDIS_CHANNEL_PREFIX}
+      AUTH_JWT_ISSUER: ${AUTH_JWT_ISSUER}
+      AUTH_JWT_AUDIENCE: ${AUTH_JWT_AUDIENCE}
+      AUTH_JWT_ACCESS_SECRET: ${AUTH_JWT_ACCESS_SECRET}
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8084:8084"
+volumes:
+  pgdata_notif: {}
+
+
